@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMART ANSWER</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #101827, #263b59); color: #f8fafc;
+    }
+    .app {
+      width: min(100%, 560px); padding: 28px; border-radius: 22px;
+      background: #172337; border: 1px solid #35465f;
+      box-shadow: 0 20px 55px #0006;
+    }
+    h1 { margin: 0 0 8px; text-align: center; font-size: 28px; }
+    .sub { text-align: center; color: #aebdd0; margin: 0 0 26px; }
+    label { display: block; margin: 16px 0 9px; font-weight: bold; }
+    textarea {
+      width: 100%; min-height: 130px; resize: vertical; border-radius: 13px;
+      border: 1px solid #52647d; background: #0e1828; color: white;
+      padding: 14px; font: inherit; outline: none;
+    }
+    textarea:focus { border-color: #60a5fa; }
+    .answer { min-height: 100px; background: #0e1828; border: 1px solid #35465f;
+      border-radius: 13px; padding: 14px; line-height: 1.8; white-space: pre-wrap; }
+    .buttons { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+      flex: 1; border: 0; border-radius: 12px; padding: 14px 12px;
+      font: bold 15px Tahoma, Arial, sans-serif; cursor: pointer;
+    }
+    #solve { background: #3b82f6; color: white; }
+    #copy { background: #24364f; color: white; border: 1px solid #52647d; }
+    button:active { transform: scale(.98); }
+    .note { color: #aebdd0; font-size: 12px; line-height: 1.7; margin: 18px 0 0; }
+    @media (max-width: 420px) { .app { padding: 20px; } .buttons { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>SMART ANSWER</h1>
+    <p class="sub">اكتب السؤال واعرض الإجابة وانسخها بسهولة</p>
+
+    <label for="question">السؤال</label>
+    <textarea id="question" placeholder="اكتب السؤال هنا..."></textarea>
+
+    <div class="buttons">
+      <button id="solve" type="button">حل السؤال</button>
+      <button id="copy" type="button">نسخ الإجابة</button>
+    </div>
+
+    <label for="answer">الإجابة</label>
+    <div id="answer" class="answer" aria-live="polite">الإجابة هتظهر هنا</div>
+
+    <p class="note">دي نسخة HTML تعمل من المتصفح. زر حل السؤال يحتاج ربط خدمة ذكاء اصطناعي (API) علشان ينتج إجابات فعلية. الصفحة لا تستطيع الظهور فوق التطبيقات الأخرى أو تصويرها تلقائيًا من خلال GitHub Pages.</p>
+  </main>
+  <script>
+    const question = document.getElementById('question');
+    const answer = document.getElementById('answer');
+
+    document.getElementById('solve').addEventListener('click', () => {
+      if (!question.value.trim()) {
+        answer.textContent = 'اكتب السؤال الأول.';
+        return;
+      }
+      answer.textContent = 'تم إدخال السؤال. لسه محتاجين نربط خدمة ذكاء اصطناعي علشان نجيب الإجابة تلقائيًا.';
+    });
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      const text = answer.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copy').textContent = 'تم النسخ ✓';
+        setTimeout(() => document.getElementById('copy').textContent = 'نسخ الإجابة', 1600);
+      } catch {
+        answer.focus?.();
+        alert('المتصفح منع النسخ. حدّد نص الإجابة وانسخه يدويًا.');
+      }
+    });
+  </script>
+</body>
+</html>
